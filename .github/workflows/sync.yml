@@ -1,0 +1,55 @@
+# Copies the latest pixelvault-dev/skill release into this repository, which is
+# the plugin submitted to Claude's directory. The pixelvault-generate skill is
+# left out: Anthropic's directory refuses a plugin whose tools or skills return
+# AI-generated media as a file or link of its own.
+name: Sync from pixelvault-dev/skill
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find the latest skill release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "tag=$(gh api repos/pixelvault-dev/skill/releases/latest --jq .tag_name)" >> "$GITHUB_OUTPUT"
+
+      - name: Copy skills and version
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          git clone --quiet --depth 1 --branch "$TAG" https://github.com/pixelvault-dev/skill /tmp/source
+          rsync -a --delete --exclude pixelvault-generate /tmp/source/skills/ skills/
+          version="${TAG#v}"
+          jq --arg v "$version" '.version = $v' .claude-plugin/plugin.json > /tmp/plugin.json
+          mv /tmp/plugin.json .claude-plugin/plugin.json
+          jq --arg v "$version" '.plugins[0].version = $v' .claude-plugin/marketplace.json > /tmp/marketplace.json
+          mv /tmp/marketplace.json .claude-plugin/marketplace.json
+          if grep -rIlE 'pixelvault-generate|generate_image|edit_image' skills; then
+            echo "::error::A synced skill mentions AI image generation, which Claude's directory refuses. Fix it in pixelvault-dev/skill."
+            exit 1
+          fi
+
+      - name: Commit
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Already at $TAG"
+            exit 0
+          fi
+          git commit -m "sync: pixelvault-dev/skill $TAG"
+          git push

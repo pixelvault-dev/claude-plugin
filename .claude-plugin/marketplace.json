@@ -1,0 +1,25 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "pixelvault",
+  "metadata": {
+    "description": "PixelVault: host images, video and audio from Claude and get permanent CDN URLs."
+  },
+  "owner": {
+    "name": "PixelVault",
+    "email": "hello@pixelvault.dev"
+  },
+  "plugins": [
+    {
+      "name": "pixelvault",
+      "description": "Host images, video and audio from Claude: upload a file or URL and get a permanent CDN URL and Markdown, transform and optimize images, transcribe media, and create private or password-protected links.",
+      "version": "1.38.0",
+      "author": {
+        "name": "PixelVault",
+        "email": "hello@pixelvault.dev"
+      },
+      "source": "./",
+      "category": "development",
+      "homepage": "https://pixelvault.dev"
+    }
+  ]
+}

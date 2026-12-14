@@ -1,0 +1,27 @@
+{
+  "name": "pixelvault",
+  "description": "Host images, video and audio from Claude: upload a file or URL and get a permanent CDN URL and Markdown, transform and optimize images, transcribe media, and create private or password-protected links.",
+  "version": "1.38.0",
+  "author": {
+    "name": "PixelVault",
+    "email": "hello@pixelvault.dev"
+  },
+  "homepage": "https://pixelvault.dev",
+  "repository": "https://github.com/pixelvault-dev/claude-plugin",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://pixelvault.dev/privacy/",
+  "keywords": [
+    "image-hosting",
+    "video-hosting",
+    "audio-hosting",
+    "cdn",
+    "screenshots",
+    "image-transforms"
+  ],
+  "mcpServers": {
+    "pixelvault": {
+      "type": "http",
+      "url": "https://mcp.pixelvault.dev/mcp/oauth"
+    }
+  }
+}
