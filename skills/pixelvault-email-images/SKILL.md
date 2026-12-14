@@ -1,10 +1,7 @@
 ---
 name: pixelvault-email-images
 description: Host the local images referenced by an email template on PixelVault and rewrite them to permanent CDN URLs. Use when the user is building or sending an email (Resend, react-email, Nodemailer, Postmark, SendGrid) that references local image files, or says "my email images are broken", "images don't show in Gmail/Outlook", "host the images in this email", "prepare this email template for sending". Gmail doesn't render base64 `data:` images (and many Outlook clients don't either), so every image needs a public URL — this skill finds the local refs, uploads them, and swaps in the hosted URLs.
-args:
-  - name: template
-    description: Path or glob to the email template file(s) to process (e.g. emails/receipt.tsx, ./emails/*.html)
-    required: true
+arguments: [template]
 ---
 
 # PixelVault Email Images

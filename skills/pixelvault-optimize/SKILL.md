@@ -1,13 +1,7 @@
 ---
 name: pixelvault-optimize
 description: Compress and resize local image files before they are committed, attached, emailed or uploaded — no account or API key needed. Use when the user says "compress this image", "make these screenshots smaller", "optimize the images in this folder", "convert these PNGs to WebP", "this image is too big", or before adding images to a repo or docs. Runs on the user's machine and never writes a file bigger than the original. For images already hosted on PixelVault, use /pixelvault-transform instead.
-args:
-  - name: files
-    description: Image file(s) or a directory to optimize (e.g. hero.png, ./assets)
-    required: true
-  - name: options
-    description: Optional, e.g. "webp", "max width 1600", "in place"
-    required: false
+arguments: [files, options]
 ---
 
 # PixelVault Optimize

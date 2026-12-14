@@ -1,10 +1,7 @@
 ---
 name: pixelvault-list
 description: List recently uploaded images on PixelVault with their CDN URLs, search them by what is in them (AI description or tag), and write AI alt text/tags for an image already uploaded. Use when the user asks to "see my uploads", "find that image URL", "what images have I hosted", "list my PixelVault images", "find the screenshot with ...", "show my images tagged ...", "write alt text for this hosted image", or needs the link to a previously uploaded image.
-args:
-  - name: options
-    description: Optional flags like --json for full metadata or --per-page 50 for more results
-    required: false
+arguments: [options]
 ---
 
 # PixelVault List

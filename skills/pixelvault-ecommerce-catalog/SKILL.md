@@ -1,13 +1,7 @@
 ---
 name: pixelvault-ecommerce-catalog
 description: Turn product photos into catalog-ready image variants on PixelVault — marketplace white-background squares, listing and product-page sizes, thumbnails, social cards, transparent cut-outs and watermarked copies — and verify each variant before reporting URLs. Use when the user says "prepare product images for Amazon/Google Shopping/our store", "make white-background versions of these products", "resize my catalog images", "re-host the supplier images", "generate thumbnails for every product", or has a folder or list of product photos that need several sizes or a clean background. Builds on /pixelvault-upload and /pixelvault-transform.
-args:
-  - name: source
-    description: A folder or glob of product photos (e.g. ./products/*.jpg), or a list of direct https image URLs from a supplier feed
-    required: true
-  - name: variants
-    description: Which variants to produce, e.g. "marketplace", "listing+pdp", "all". Defaults to marketplace + listing + pdp + thumb.
-    required: false
+arguments: [source, variants]
 ---
 
 # PixelVault E-commerce Catalog

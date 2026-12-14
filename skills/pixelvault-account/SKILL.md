@@ -1,10 +1,7 @@
 ---
 name: pixelvault-account
 description: Check PixelVault quota/usage and how often hosted files were viewed, manage API keys, publishable browser keys, custom domains, and signed media lifecycle webhooks, get the referral link that earns extra storage, and start an upgrade or open the billing portal. Use before a bulk upload ("do I have room for 200 images?", "how much storage is left?", "what plan am I on?"), when the user asks "how many views did my images get?", "where is my screenshot being viewed?", "which of my images are most viewed?", "list my API keys", "rotate my PixelVault key", "revoke a key", "create a publishable key for the paste widget", "allow another domain to upload", "use my own media domain", "configure a branded URL", "create a webhook", "notify me when media changes or an asynchronous job finishes", "show webhook failures", "invite a friend to PixelVault", "give me my referral link", "how do I get more free storage?", "upgrade my PixelVault plan", "change or cancel my subscription", or after a quota/limit error on upload.
-args:
-  - name: action
-    description: What to do - usage, views [--days 7|30|90] [--file <id>], referral, keys, keys publishable list/create/update/delete, domains list/add/refresh/delete, webhooks list/create/update/delete/deliveries/rotate-secret, upgrade <personal|studio> [--billing monthly|pass_month|pass_year], or billing
-    required: false
+arguments: [action]
 ---
 
 # PixelVault Account

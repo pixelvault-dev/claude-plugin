@@ -1,13 +1,7 @@
 ---
 name: pixelvault-upload
 description: Upload images, PDFs, MP4 videos, MP3/WAV/M4A/OGG audio, or public media URLs to PixelVault and get public or signed CDN URLs back. Also saves an AI model's output link (Replicate, fal, OpenAI, Runway, Gemini) permanently before it expires, makes social-ready video copies, enriches video with transcripts and storyboards, transcribes audio, switches images and PDFs between public and private, and creates password-protected share links and printable QR codes. Use when the user says "upload this image", "host this PDF/video/audio", "save this Replicate output", "this link will expire", "transcribe this audio/podcast/video", "make a storyboard", "make this video social-ready", "host this privately", "make this image private/public", "share this with a password", "make a QR code for this", "screenshot this and host it", or when a media artifact needs a shareable link.
-args:
-  - name: files
-    description: Image, PDF, MP4, MP3, WAV, M4A, or OGG path(s), public media URL(s), or a glob pattern
-    required: true
-  - name: folder
-    description: Optional folder to organize images in
-    required: false
+arguments: [files, folder]
 ---
 
 # PixelVault Upload

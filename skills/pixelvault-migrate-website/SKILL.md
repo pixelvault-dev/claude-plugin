@@ -1,10 +1,7 @@
 ---
 name: pixelvault-migrate-website
 description: Move a website's images to PixelVault and update the code that references them. Scan a public page or site for its images, let the user pick which to import, import them as permanent CDN copies, then rewrite the exact source URLs in the repository from the migration's mapping. Use when the user says "move my site's images to PixelVault", "migrate our images off Cloudinary/imgix/Imgur/S3", "our image CDN is too expensive", "import the images from example.com", or "replace the old image URLs in this repo". Needs `pixelvault-cli` 0.37.0+ and a secret API key.
-args:
-  - name: url
-    description: The public HTTPS page or site to scan (e.g. https://example.com/)
-    required: true
+arguments: [url]
 ---
 
 # PixelVault Website Migration

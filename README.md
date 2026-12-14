@@ -31,7 +31,7 @@ PixelVault has a free plan with no card: 200 MB of storage, 500 uploads a month 
 
 ## Source
 
-This repository is generated from [pixelvault-dev/skill](https://github.com/pixelvault-dev/skill) by a daily workflow (`.github/workflows/sync.yml`) that copies each release's skills. Open issues and pull requests there.
+This repository is generated from [pixelvault-dev/skill](https://github.com/pixelvault-dev/skill) by a daily workflow (`.github/workflows/sync.yml`) that copies each release's skills, except two that are meant for other agents. Open issues and pull requests there.
 
 ## License
 

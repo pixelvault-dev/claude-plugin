@@ -1,13 +1,7 @@
 ---
 name: pixelvault-transform
 description: Transform a hosted PixelVault image via URL query params, custom named presets, or HMAC-signed private transform URLs — resize, Retina DPR, auto-trim, flatten animated GIF/WebP, convert format, remove the background (AI cut-out), apply effects (blur/grayscale/rotate), add a tiled or positioned watermark, or render a text overlay. Use when the user wants a thumbnail, Retina asset, trimmed product shot, transparent cut-out, grayscale or blurred version, social/OG card, watermarked/labeled copy, reusable named preset (`?size=<name>`), strict preset-only mode, or a transformed signed URL for a private image.
-args:
-  - name: image
-    description: A PixelVault CDN URL or an image ID (e.g. img_abc123)
-    required: false
-  - name: transform
-    description: What to produce, e.g. "400px webp thumbnail", "2x retina avatar preset", "trim whitespace", "watermark bottom-right", "signed 800px private preview"
-    required: false
+arguments: [image, transform]
 ---
 
 # PixelVault Transform

@@ -1,7 +1,12 @@
 # Copies the latest pixelvault-dev/skill release into this repository, which is
-# the plugin submitted to Claude's directory. The pixelvault-generate skill is
-# left out: Anthropic's directory refuses a plugin whose tools or skills return
-# AI-generated media as a file or link of its own.
+# the plugin submitted to Claude's directory. Differences from the source:
+# - pixelvault-generate is left out: Anthropic's directory refuses a plugin whose
+#   tools or skills return AI-generated media as a file or link of its own.
+# - pixelvault-host-image is left out: it reads PIXELVAULT_API_KEY from the
+#   environment and sends it with curl, which the directory refuses; the
+#   connector and pixelvault-upload cover the same job in Claude.
+# - scripts/claude-frontmatter.mjs keeps only the frontmatter keys the directory
+#   accepts from an organization that isn't Verified.
 name: Sync from pixelvault-dev/skill
 
 on:
@@ -29,7 +34,8 @@ jobs:
           TAG: ${{ steps.release.outputs.tag }}
         run: |
           git clone --quiet --depth 1 --branch "$TAG" https://github.com/pixelvault-dev/skill /tmp/source
-          rsync -a --delete --exclude pixelvault-generate /tmp/source/skills/ skills/
+          rsync -a --delete --exclude pixelvault-generate --exclude pixelvault-host-image /tmp/source/skills/ skills/
+          node scripts/claude-frontmatter.mjs
           version="${TAG#v}"
           jq --arg v "$version" '.version = $v' .claude-plugin/plugin.json > /tmp/plugin.json
           mv /tmp/plugin.json .claude-plugin/plugin.json
