@@ -19,6 +19,15 @@ This plugin adds:
 
 The skills that run the `pixelvault` command-line tool need it installed and signed in: run `/pixelvault-setup` once.
 
+## Data and privacy
+
+The plugin sends data to PixelVault and nowhere else:
+
+- **`mcp.pixelvault.dev`**, the declared connector: the files and requests Claude sends through PixelVault's tools.
+- **`api.pixelvault.dev`**, PixelVault's REST API: the skills reach it through the `pixelvault` command-line tool and `curl` to upload files, read usage and manage keys and links. It's the same service as the connector.
+
+No third-party service receives data from the plugin. PixelVault stores the files you upload and the email you sign in with. Files stay until you delete them or an expiry you set passes; uploads made without an account are deleted after 30 days. Details: https://pixelvault.dev/privacy/
+
 ## Plans
 
 PixelVault has a free plan with no card: 200 MB of storage, 500 uploads a month and 1 GB of bandwidth. Paid plans start at $5 a month. See https://pixelvault.dev/pricing/.
