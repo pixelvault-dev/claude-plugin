@@ -73,6 +73,10 @@ jobs:
             echo "::error::A synced skill mentions AI image generation, which Claude's directory refuses. Fix it in pixelvault-dev/skill."
             exit 1
           fi
+          if grep -rInE 'mcp\.pixelvault\.dev/mcp([^/]|$)|mcp add|mcpServers|API-key `/mcp`' skills; then
+            echo "::error::A synced skill tells the agent to add an MCP server the plugin doesn't declare, which Claude's directory refuses. Fix it in pixelvault-dev/skill."
+            exit 1
+          fi
 
       - name: Commit
         env:
