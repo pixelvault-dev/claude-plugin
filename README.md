@@ -35,6 +35,7 @@ PixelVault has a free plan with no card: 200 MB of storage, 500 uploads a month 
 ## Links
 
 - Documentation: https://pixelvault.dev/docs/claude/
+- Image hosting API: https://pixelvault.dev/image-hosting-api/
 - Privacy: https://pixelvault.dev/privacy/
 - Support: hello@pixelvault.dev
 
