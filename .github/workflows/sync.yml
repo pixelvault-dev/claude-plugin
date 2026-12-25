@@ -1,7 +1,8 @@
 # Copies the latest pixelvault-dev/skill release into this repository, which is
 # the plugin submitted to Claude's directory. Differences from the source:
-# - pixelvault-generate is left out: Anthropic's directory refuses a plugin whose
-#   tools or skills return AI-generated media as a file or link of its own.
+# - pixelvault-generate and pixelvault-generate-audio are left out: Anthropic's
+#   directory refuses a plugin whose tools or skills return AI-generated media
+#   as a file or link of its own.
 # - pixelvault-host-image is left out: it reads PIXELVAULT_API_KEY from the
 #   environment and sends it with curl, which the directory refuses; the
 #   connector and pixelvault-upload cover the same job in Claude.
@@ -35,7 +36,7 @@ jobs:
           TAG: ${{ steps.release.outputs.tag }}
         run: |
           git clone --quiet --depth 1 --branch "$TAG" https://github.com/pixelvault-dev/skill /tmp/source
-          rsync -a --delete --exclude pixelvault-generate --exclude pixelvault-host-image /tmp/source/skills/ skills/
+          rsync -a --delete --exclude pixelvault-generate --exclude pixelvault-generate-audio --exclude pixelvault-host-image /tmp/source/skills/ skills/
           node --input-type=module <<'JS'
             // Rewrites each skills/*/SKILL.md frontmatter to the keys Claude's plugin
             // directory accepts from an organization that isn't Verified: name, description
@@ -69,8 +70,8 @@ jobs:
           mv /tmp/plugin.json .claude-plugin/plugin.json
           jq --arg v "$version" '.plugins[0].version = $v' .claude-plugin/marketplace.json > /tmp/marketplace.json
           mv /tmp/marketplace.json .claude-plugin/marketplace.json
-          if grep -rIlE 'pixelvault-generate|generate_image|edit_image' skills; then
-            echo "::error::A synced skill mentions AI image generation, which Claude's directory refuses. Fix it in pixelvault-dev/skill."
+          if grep -rIlE 'pixelvault-generate|generate_image|edit_image|generate_audio|audio generate|audio/generate' skills; then
+            echo "::error::A synced skill mentions AI image or audio generation, which Claude's directory refuses. Fix it in pixelvault-dev/skill."
             exit 1
           fi
           if grep -rInE 'mcp\.pixelvault\.dev|`/mcp(/oauth)?`|mcp add|mcpServers|API-key endpoint' skills; then
